@@ -5,7 +5,7 @@
 - 仓库：`JoshuaMi449/DDV`
 - 正式站点：`https://ddv.1212251.xyz/`
 - GitHub Pages 备用：`https://joshuami449.github.io/DDV/`
-- 当前版本：`3.2.0`
+- 当前版本：`3.2.1`
 
 ## 本地构建
 
@@ -34,7 +34,7 @@ Worker 与自定义域名的绑定已配置；不要删除 Worker `ddv`。
 ```bash
 git init -b main
 git add .
-git commit -m "DDV website 3.2.0"
+git commit -m "DDV website 3.2.1"
 gh repo create JoshuaMi449/DDV --public --source=. --remote=origin --push
 gh api --method POST repos/JoshuaMi449/DDV/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
@@ -47,15 +47,16 @@ gh api --method POST repos/JoshuaMi449/DDV/pages \
 GitHub Pages 不适合放约 153 MB 的安装包，下载统一走 Releases：
 
 ```bash
-gh release create v3.2.0 \
-  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.2.0-arm64.dmg \
-  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.2.0-arm64-mac.zip \
-  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/latest-mac.yml \
-  --title "DDV v3.2.0" --notes "macOS · Apple Silicon"
+gh release create v3.2.1 \
+  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.2.1-arm64.dmg \
+  --title "DDV v3.2.1" --notes "macOS · Apple Silicon"
+
+# ZIP + latest-mac.yml 仅用于 electron-updater；公开下载页直接给 DMG，不上传这两个。
+# 要接自动更新时再单独上传。
 ```
 
-- 下载按钮统一指向 `https://github.com/JoshuaMi449/DDV/releases/latest`。
-- 如果仓库名不同，改 `body.template.html` 末尾的 `DOWNLOAD_URL`，再运行 `node build.mjs`。
+- 下载按钮统一指向当前版本的 DMG：`https://github.com/JoshuaMi449/DDV/releases/download/v3.2.1/DDV%2B-3.2.1-arm64.dmg`。
+- 如果仓库名或版本变化，改 `body.template.html` 里的下载链接和末尾的 `DOWNLOAD_URL`，再运行 `node build.mjs`。
 - `latest-mac.yml` 由应用仓库的 `npm run update:feed` 生成；更新源为
   `https://github.com/JoshuaMi449/DDV/releases/latest/download`。
 
