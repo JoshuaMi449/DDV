@@ -3,7 +3,8 @@
 这个目录只包含官网代码，不包含 DDV+ 应用源码。作为独立仓库发布到 GitHub Pages，安装包放在 GitHub Releases。
 
 - 仓库：`JoshuaMi449/DDV`
-- 站点：`https://joshuami449.github.io/DDV/`
+- 正式站点：`https://ddv.1212251.xyz/`
+- GitHub Pages 备用：`https://joshuami449.github.io/DDV/`
 - 当前版本：`3.2.0`
 
 ## 本地构建
@@ -18,7 +19,17 @@ open index.html
 - `index.html`：完整 HTML，供 GitHub Pages 使用。
 - `assets/`：应用图标与 favicon。
 
-## 发布到 GitHub Pages
+## 部署到正式域名
+
+正式域名 `ddv.1212251.xyz` 指向 Cloudflare Worker `ddv` 的静态资源。修改页面后执行：
+
+```bash
+npm exec wrangler deploy
+```
+
+Worker 与自定义域名的绑定已配置；不要删除 Worker `ddv`。
+
+## 发布到 GitHub Pages（备用）
 
 ```bash
 git init -b main
