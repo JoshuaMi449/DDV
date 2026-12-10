@@ -4,7 +4,7 @@
 
 - 仓库：`JoshuaMi449/DDV`
 - 站点：`https://joshuami449.github.io/DDV/`
-- 当前版本：`3.1.1`
+- 当前版本：`3.2.0`
 
 ## 本地构建
 
@@ -23,7 +23,7 @@ open index.html
 ```bash
 git init -b main
 git add .
-git commit -m "DDV website 3.1.1"
+git commit -m "DDV website 3.2.0"
 gh repo create JoshuaMi449/DDV --public --source=. --remote=origin --push
 gh api --method POST repos/JoshuaMi449/DDV/pages \
   -f 'source[branch]=main' -f 'source[path]=/'
@@ -33,14 +33,14 @@ gh api --method POST repos/JoshuaMi449/DDV/pages \
 
 ## 安装包与下载
 
-GitHub Pages 不适合放约 159 MB 的安装包，下载统一走 Releases：
+GitHub Pages 不适合放约 153 MB 的安装包，下载统一走 Releases：
 
 ```bash
-gh release create v3.1.1 \
-  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.1.1-arm64.dmg \
-  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.1.1-arm64-mac.zip \
+gh release create v3.2.0 \
+  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.2.0-arm64.dmg \
+  /Users/mac/DDV-plus-clean/ddv_plus/release-prod/DDV+-3.2.0-arm64-mac.zip \
   /Users/mac/DDV-plus-clean/ddv_plus/release-prod/latest-mac.yml \
-  --title "DDV v3.1.1" --notes "macOS · Apple Silicon"
+  --title "DDV v3.2.0" --notes "macOS · Apple Silicon"
 ```
 
 - 下载按钮统一指向 `https://github.com/JoshuaMi449/DDV/releases/latest`。
